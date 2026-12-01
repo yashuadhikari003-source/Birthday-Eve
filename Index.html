@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160f25">
+<title>For Mannat ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#160f25;
+ color:#fff0f7;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+ min-height:100vh;
+}
+button{cursor:pointer;font-family:inherit}
+#effects{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:5;
+}
+.page{
+ min-height:100vh;display:none;
+ position:relative;z-index:2;
+ padding:35px 18px 65px;
+ text-align:center;align-items:center;
+ flex-direction:column;justify-content:center;
+}
+.page.active{display:flex}
+h1{
+ font-size:clamp(32px,8vw,54px);
+ color:#ffd4e7;
+ text-shadow:0 0 22px #ff83bd;
+ margin:15px 0;
+}
+h2{color:#ffc4df;margin:15px 0}
+p{line-height:1.8;color:#f5dce9}
+.small{font-size:14px;color:#d9b8cf}
+.panel{
+ width:min(100%,460px);
+ padding:27px 21px;
+ border:1px solid #e9a6ca55;
+ border-radius:22px;
+ background:rgba(49,29,58,.85);
+ box-shadow:0 10px 45px #0005;
+ backdrop-filter:blur(12px);
+ margin:15px auto;
+}
+input{
+ width:100%;padding:15px;
+ border-radius:12px;
+ border:1px solid #e9a6ca;
+ background:#fff5fa;color:#47233b;
+ font-size:19px;text-align:center;
+ margin:15px 0;letter-spacing:5px;
+}
+.btn{
+ border:0;border-radius:30px;
+ padding:13px 25px;
+ background:linear-gradient(135deg,#ff9fc9,#d77bea);
+ color:#32142d;font-size:16px;
+ font-weight:bold;margin:9px;
+ box-shadow:0 5px 20px #d77bea55;
+ transition:.25s;
+}
+.btn:hover{transform:scale(1.05)}
+.hidden{display:none!important}
+.heart{font-size:38px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+
+body:before{
+ content:"";position:fixed;inset:0;z-index:0;
+ pointer-events:none;
+ background:
+ radial-gradient(circle at 15% 20%,#ffb4d322 0 2px,transparent 3px),
+ radial-gradient(circle at 80% 35%,#fff5ff33 0 2px,transparent 3px),
+ radial-gradient(circle at 45% 80%,#ffc5e522 0 2px,transparent 3px),
+ radial-gradient(ellipse at bottom,#572c62,#160f25 70%);
+ background-size:120px 120px,170px 170px,210px 210px,100% 100%;
+}
+
+/* REALISTIC ENVELOPE */
+.envelope{
+ width:min(320px,85vw);height:195px;
+ margin:30px auto;position:relative;
+ background:#f6e4d2;border-radius:5px;
+ box-shadow:0 15px 40px #0008;cursor:pointer;
+}
+.envelope:before{
+ content:"";position:absolute;inset:0;
+ background:#ead0bb;
+ clip-path:polygon(0 0,100% 0,50% 58%);
+ transition:transform .9s;transform-origin:top;z-index:3;
+}
+.envelope.open:before{transform:rotateX(180deg)}
+.envelope:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(135deg,#f9e9d8,#e5c6a9);
+ clip-path:polygon(0 100%,50% 45%,100% 100%);
+ z-index:2;
+}
+.seal{
+ position:absolute;top:78px;left:50%;
+ transform:translateX(-50%);
+ width:48px;height:48px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ff9eaa,#a82043 75%);
+ z-index:4;display:grid;place-items:center;
+ color:white;font-size:24px;
+ box-shadow:0 3px 10px #76213b;
+}
+
+/* CORRECTED LETTER COLOURS */
+.letter{
+ width:min(350px,90vw);
+ background:#fff8ed;
+ color:#39251f !important;
+ padding:30px 24px;
+ border:1px solid #d9c1a6;
+ border-radius:4px;
+ box-shadow:0 10px 40px #0008;
+ text-align:left;
+ line-height:1.9;
+ margin:10px auto;
+ transform:translateY(20px);
+ animation:slide .8s forwards;
+}
+.letter p{
+ color:#39251f !important;
+ opacity:1;
+}
+.letter h2{
+ color:#963d60 !important;
+ opacity:1;
+}
+@keyframes slide{to{transform:translateY(0)}}
+
+/* GIFTS */
+.gifts{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;margin-top:25px;width:min(440px,100%);
+}
+.gift{
+ padding:23px 8px;border-radius:17px;
+ background:linear-gradient(145deg,#75466f,#3c2850);
+ border:1px solid #e9a6ca66;font-size:45px;
+ transition:.3s;color:white;
+}
+.gift:hover{transform:translateY(-7px) rotate(-2deg)}
+.gift span{display:block;font-size:14px;margin-top:10px;color:#ffd7eb}
+.giftMessage{
+ margin-top:20px;padding:20px;
+ background:#fff0f7;color:#653b58;
+ border-radius:15px;line-height:1.8;
+}
+
+/* PHOTOS */
+.photos{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;width:min(440px,100%);margin:20px auto;
+}
+.photo{
+ background:#fff1f5;color:#65425b;
+ padding:10px 10px 20px;transform:rotate(-2deg);
+ box-shadow:0 8px 20px #0005;
+}
+.photo:nth-child(even){transform:rotate(3deg)}
+.photo img{
+ width:100%;height:145px;object-fit:cover;
+ background:#e8ccda;display:block;margin-bottom:10px;
+}
+.photo small{font-size:12px}
+.cake{font-size:100px;animation:pulse 2s infinite}
+.footer{margin-top:30px;font-size:13px;color:#dcb5d0}
+</style>
+</head>
+
+<body>
+<canvas id="effects"></canvas>
+
+<!-- PASSWORD -->
+<section class="page active" id="login">
+ <div class="heart">💗</div>
+ <p class="small">A little world made especially for someone special</p>
+ <h1>Hey, Mannat!</h1>
+ <div class="panel">
+  <div style="font-size:55px">🎀</div>
+  <h2>You have a surprise!</h2>
+  <p>Someone has prepared something special for you.</p>
+  <p>Enter your secret passcode to unlock it.</p>
+  <input id="password" type="password" maxlength="4"
+  inputmode="numeric" placeholder="••••">
+  <button class="btn" onclick="unlock()">Unlock My Surprise ♡</button>
+  <p id="error" class="small"></p>
+ </div>
+ <p class="footer">Made with love, just for you ❤️</p>
+</section>
+
+<!-- WELCOME -->
+<section class="page" id="welcome">
+ <div class="heart">🌷</div>
+ <p>Welcome to your little universe</p>
+ <h1>It's All About You, Mannat!</h1>
+ <p>Because someone as special as you deserves something special.</p>
+ <div class="panel">
+  <h2>Until your birthday 🎂</h2>
+  <h1 id="countdown" style="font-size:34px">Loading...</h1>
+  <p id="countText">The countdown to your special day.</p>
+ </div>
+ <button class="btn" onclick="showPage('letterPage')">
+ I have a letter for you 💌
+ </button>
+</section>
+
+<!-- LETTER -->
+<section class="page" id="letterPage">
+ <p class="small">A little something from the heart</p>
+ <h1>For You 💌</h1>
+ <p>There is something I want you to read...</p>
+
+ <div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="seal">♥</div>
+ </div>
+ <p id="letterHint">Tap the heart seal to open your letter.</p>
+
+ <div id="letterContent" class="hidden">
+  <div class="letter">
+   <h2>My Dearest Mannat, ❤️</h2>
+   <p>
+    First of all, I want to wish you the happiest birthday.
+    I hope this day brings you as much happiness as you
+    bring into my life.
+   </p>
+   <p>
+    I know I may not always find the perfect words to
+    express everything, but I genuinely want you to know
+    how special you are to me. Every little conversation,
+    every laugh and every memory means a lot.
+   </p>
+   <p>
+    I hope you keep smiling, achieving your dreams and
+    finding reasons to be happy. You deserve all the
+    beautiful things life has to offer.
+   </p>
+   <p>
+    Thank you for being a part of my life. I am so glad
+    that our paths crossed.
+   </p>
+   <p style="text-align:right;margin-top:20px">
+    With lots of love,<br>Yours ❤️
+   </p>
+  </div>
+  <p class="heart">♡</p>
+  <p>And there's still more waiting for you...</p>
+  <button class="btn" onclick="showPage('giftsPage')">
+  Open your gifts 🎁
+  </button>
+ </div>
+</section>
+
+<!-- GIFTS -->
+<section class="page" id="giftsPage">
+ <h1>Your Little Gifts 🎁</h1>
+ <p>Each little box holds a surprise. Open them one by one!</p>
+
+ <div class="gifts">
+  <button class="gift" onclick="openGift(0)">🎁<span>Gift 1</span></button>
+  <button class="gift" onclick="openGift(1)">🎀<span>Gift 2</span></button>
+  <button class="gift" onclick="openGift(2)">💝<span>Gift 3</span></button>
+  <button class="gift" onclick="openGift(3)">🎁<span>Mystery Gift</span></button>
+ </div>
+
+ <div id="giftMessage" class="giftMessage hidden"></div>
+ <button class="btn" onclick="showPage('memoriesPage')">
+ Continue to our memories 📸
+ </button>
+</section>
+
+<!-- MEMORIES -->
+<section class="page" id="memoriesPage">
+ <h1>Our Little Memories 📸</h1>
+ <p>Some moments deserve to stay forever.</p>
+
+ <div class="photos">
+  <div class="photo">
+   <img src="https://placehold.co/400x400/f5d9e7/80536d?text=Our+Memory+1" alt="Memory one">
+   <small>One of my favourite moments ❤️</small>
+  </div>
+  <div class="photo">
+   <img src="https://placehold.co/400x400/e8d9f2/80536d?text=Our+Memory+2" alt="Memory two">
+   <small>A moment to remember 🌷</small>
+  </div>
+  <div class="photo">
+   <img src="https://placehold.co/400x400/f5d9e7/80536d?text=Our+Memory+3" alt="Memory three">
+   <small>Always worth remembering 💗</small>
+  </div>
+  <div class="photo">
+   <img src="https://placehold.co/400x400/e8d9f2/80536d?text=Our+Memory+4" alt="Memory four">
+   <small>More memories to come ✨</small>
+  </div>
+ </div>
+
+ <p class="small">Replace these sample pictures with your own photos.</p>
+ <button class="btn" onclick="showPage('finalPage')">
+ One Last Surprise ✨
+ </button>
+</section>
+
+<!-- FINAL -->
+<section class="page" id="finalPage">
+ <div class="heart">💗</div>
+ <p>Today is all yours...</p>
+ <h1>Happy Birthday, Mannat!</h1>
+ <div class="cake">🎂</div>
+ <div class="panel">
+  <h2>3 December ❤️</h2>
+  <p>
+   May your days be filled with happiness, your dreams
+   come true, and your smile never fade.
+  </p>
+  <p style="margin-top:15px">
+   You deserve a beautiful life full of wonderful moments.
+   Keep being the lovely person you are.
+  </p>
+  <h2 style="margin-top:22px">
+   I hope you love your little surprise! 💕
+  </h2>
+ </div>
+ <button class="btn" onclick="fireworks=true;this.innerText='✨ Make a wish ✨'">
+ Celebrate! 🎆
+ </button>
+ <p class="footer">Made specially for Mannat • 3 December</p>
+</section>
+
+<script>
+// BIRTHDAY DATE: Indian Standard Time
+const birthday=new Date("2026-12-03T00:00:00+05:30");
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function unlock(){
+ const pass=document.getElementById("password").value;
+ if(pass==="0312"){
+  showPage("welcome");
+ }else{
+  document.getElementById("error").textContent=
+  "Oops! Try your secret passcode again 💗";
+ }
+}
+
+document.getElementById("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter")unlock();
+});
+
+function updateCountdown(){
+ const diff=birthday-new Date();
+ const el=document.getElementById("countdown");
+ const label=document.getElementById("countText");
+
+ if(diff<=0){
+  el.textContent="IT'S YOUR DAY! 🎂";
+  label.textContent="Happy Birthday, Mannat! ❤️";
+  return;
+ }
+ const days=Math.floor(diff/86400000);
+ const hours=Math.floor(diff/3600000)%24;
+ const minutes=Math.floor(diff/60000)%60;
+ const seconds=Math.floor(diff/1000)%60;
+ el.textContent=`${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function openLetter(){
+ const env=document.getElementById("envelope");
+ if(env.classList.contains("open"))return;
+ env.classList.add("open");
+ document.getElementById("letterHint").textContent=
+ "Your letter is opening...";
+ setTimeout(()=>{
+  document.getElementById("letterContent").classList.remove("hidden");
+  document.getElementById("letterHint").classList.add("hidden");
+ },900);
+}
+
+const gifts=[
+ "💌 A little reminder: You are appreciated more than words can explain. I hope you always remember how special you are.",
+ "📸 Every memory we make is something I want to keep close. Here's to many more beautiful moments together!",
+ "💗 Ten little reasons? I could probably write a hundred. Your smile, your kindness, your laughter and all the little things that make you you.",
+ "🎀 Your mystery gift is a promise to keep making beautiful memories, sharing smiles and celebrating more birthdays together."
+];
+
+let opened=new Set();
+
+function openGift(i){
+ const box=document.getElementById("giftMessage");
+ box.innerHTML="<strong>"+
+ ["A Letter for You","A Memory for You","A Little Appreciation","Your Mystery Gift"][i]+
+ "</strong><br><br>"+gifts[i];
+ box.classList.remove("hidden");
+ opened.add(i);
+ if(opened.size===4){
+  box.innerHTML+="<br><br>🎉 You opened all four surprises!";
+ }
+}
+
+// PETALS, RAIN AND FIREWORKS
+const canvas=document.getElementById("effects");
+const ctx=canvas.getContext("2d");
+let W,H;
+let particles=[];
+let fireworks=false;
+
+function resize(){
+ W=canvas.width=window.innerWidth;
+ H=canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+
+for(let i=0;i<65;i++){
+ particles.push({
+  x:Math.random()*W,y:Math.random()*H,
+  size:Math.random()*4+2,
+  speed:Math.random()*1.3+.4,
+  drift:Math.random()*1.2-.6,
+  type:Math.random()>.45?"petal":"rain",
+  angle:Math.random()*6
+ });
+}
+
+let sparks=[];
+function burst(){
+ const x=Math.random()*W;
+ const y=Math.random()*H*.5;
+ for(let i=0;i<35;i++){
+  const a=Math.random()*Math.PI*2;
+  const s=Math.random()*3+1;
+  sparks.push({
+   x,y,vx:Math.cos(a)*s,
+   vy:Math.sin(a)*s,life:65
+  });
+ }
+}
+
+function animate(){
+ ctx.clearRect(0,0,W,H);
+
+ particles.forEach(p=>{
+  p.y+=p.speed;
+  p.x+=p.drift+Math.sin(p.y*.015)*.3;
+  p.angle+=.01;
+
+  if(p.y>H+15){p.y=-15;p.x=Math.random()*W}
+  if(p.x>W+10)p.x=0;
+  if(p.x<0)p.x=W;
+
+  ctx.save();
+  if(p.type==="petal"){
+   ctx.translate(p.x,p.y);
+   ctx.rotate(p.angle);
+   ctx.fillStyle="rgba(255,171,207,.55)";
+   ctx.beginPath();
+   ctx.ellipse(0,0,p.size,p.size*1.8,0,0,Math.PI*2);
+   ctx.fill();
+  }else{
+   ctx.strokeStyle="rgba(190,205,255,.28)";
+   ctx.lineWidth=1;
+   ctx.beginPath();
+   ctx.moveTo(p.x,p.y);
+   ctx.lineTo(p.x-2,p.y+9);
+   ctx.stroke();
+  }
+  ctx.restore();
+ });
+
+ if(fireworks && Math.random()<.045)burst();
+
+ sparks=sparks.filter(s=>s.life>0);
+ sparks.forEach(s=>{
+  s.x+=s.vx;s.y+=s.vy;s.vy+=.025;s.life--;
+  ctx.fillStyle=`rgba(255,210,140,${s.life/65})`;
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,2,0,Math.PI*2);
+  ctx.fill();
+ });
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
